@@ -20,6 +20,7 @@ using System;
 using System.Diagnostics;
 using System.IO;
 using System.Net.Http;
+using System.Runtime.InteropServices;
 using System.Windows;
 using HttpProgress;
 using NonFormTimer = System.Timers.Timer;
@@ -88,18 +89,22 @@ namespace DS4WinWPF.DS4Forms
             // Run checks for FakerInput driver
             if (DS4Windows.Global.IsWin8OrGreater())
             {
-                if (Environment.Is64BitOperatingSystem)
+                if (RuntimeInformation.OSArchitecture == Architecture.X64)
                 {
                     installFakerInputDL = InstallerFakerInputX64;
                     instFakerInputFileName = new FileInfo(InstallerFakerInputX64).Name;
                 }
-                else if (!Environment.Is64BitOperatingSystem)
+                else if (RuntimeInformation.OSArchitecture == Architecture.X86)
                 {
                     installDL = InstallerDLX86;
                     installFileName = InstFileNameX86;
 
                     installFakerInputDL = InstallerFakerInputX86;
                     instFakerInputFileName = new FileInfo(InstallerFakerInputX86).Name;
+                }
+                else
+                {
+                    step5FakerInputPanel.IsEnabled = false;
                 }
             }
             else
@@ -120,7 +125,7 @@ namespace DS4WinWPF.DS4Forms
         {
             // HidHide requires Windows 10 (or later) x64
             return DS4Windows.Global.IsWin10OrGreater() &&
-                Environment.Is64BitOperatingSystem;
+                RuntimeInformation.OSArchitecture == Architecture.X64;
         }
 
         private bool IsFakerInputControlCompatible()

@@ -13,3 +13,9 @@ http://cristal.univ-lille.fr/~casiez/1euro/OneEuroFilter.cs
 
 vJoyInterfaceCS:
 https://github.com/shauleiz/vJoy/tree/master/apps/common/vJoyInterfaceCS
+
+SharpOSC:
+https://github.com/ValdemarOrn/SharpOSC
+
+ViGEmClient:
+https://github.com/nefarius/ViGEmClient

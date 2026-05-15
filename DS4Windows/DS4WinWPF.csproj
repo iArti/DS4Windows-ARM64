@@ -4,8 +4,8 @@
 		<OutputType>WinExe</OutputType>
 		<TargetFramework>net8.0-windows</TargetFramework>
 		<UseWPF>true</UseWPF>
-		<Platforms>x64;x86</Platforms>
-		<RuntimeIdentifiers>win-x64;win-x86</RuntimeIdentifiers>
+		<Platforms>x64;x86;arm64</Platforms>
+		<RuntimeIdentifiers>win-x64;win-x86;win-arm64</RuntimeIdentifiers>
 		<RootNamespace>DS4WinWPF</RootNamespace>
 		<AssemblyName>DS4Windows</AssemblyName>
 		<ApplicationIcon>DS4W.ico</ApplicationIcon>
@@ -39,6 +39,13 @@
 		<DefineConstants>$(DefineConstants)</DefineConstants>
 	</PropertyGroup>
 
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|arm64'">
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<DefineConstants>$(DefineConstants);WIN64</DefineConstants>
+		<PlatformTarget>arm64</PlatformTarget>
+		<RuntimeIdentifier>win-arm64</RuntimeIdentifier>
+	</PropertyGroup>
+
 	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
 		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
 		<DefineConstants>WIN64</DefineConstants>
@@ -57,6 +64,17 @@
 		<DebugSymbols>false</DebugSymbols>
 		<GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
 		<PlatformTarget>x86</PlatformTarget>
+	</PropertyGroup>
+
+	<PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|arm64'">
+		<AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+		<DefineConstants>WIN64</DefineConstants>
+		<ErrorReport>none</ErrorReport>
+		<DebugType>none</DebugType>
+		<DebugSymbols>false</DebugSymbols>
+		<GenerateSerializationAssemblies>Auto</GenerateSerializationAssemblies>
+		<PlatformTarget>arm64</PlatformTarget>
+		<RuntimeIdentifier>win-arm64</RuntimeIdentifier>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -90,16 +108,9 @@
 		<PackageReference Include="TaskScheduler" Version="2.10.1" />
 		<PackageReference Include="WPFLocalizeExtension" Version="3.9.4" />
 		<PackageReference Include="WpfScreenHelper" Version="2.1.0" />
+		<PackageReference Include="Nefarius.ViGEm.Client" Version="1.21.256" Condition="'$(Platform)' == 'arm64'" />
 
-		<Reference Include="FakerInputWrapper">
-			<HintPath>..\libs\$(Platform)\FakerInputWrapper\FakerInputWrapper.dll</HintPath>
-		</Reference>
-
-		<Reference Include="SharpOSC">
-			<HintPath>..\libs\$(Platform)\SharpOSC\SharpOSC.dll</HintPath>
-		</Reference>
-
-		<Reference Include="Nefarius.ViGEm.Client">
+		<Reference Include="Nefarius.ViGEm.Client" Condition="'$(Platform)' != 'arm64'">
 			<HintPath>..\libs\$(Platform)\Nefarius.ViGEm.Client\Nefarius.ViGEm.Client.dll</HintPath>
 		</Reference>
 	</ItemGroup>
@@ -391,6 +402,10 @@
 		<None Update="libs\$(Platform)\FakerInputWrapper\FakerInputDll.dll">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
 			<Link>FakerInputDll.dll</Link>
+		</None>
+		<None Update="Dependencies\ViGEmClient\arm64\vigemclient.dll" Condition="'$(Platform)' == 'arm64'">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+			<Link>vigemclient.dll</Link>
 		</None>
 		<None Update="NLog.config">
 			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
